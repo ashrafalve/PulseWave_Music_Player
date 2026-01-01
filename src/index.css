@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --radius: 0.5rem;
+  --shadow-custom: 0 8px 32px 0 var(--shadow-color);
+}
+
+:root {
+  /* Cyberpunk Palette - RGB Format required */
+  --background: rgb(5, 5, 16); /* Deepest Blue/Black */
+  --foreground: rgb(240, 240, 255);
+  
+  /* Glassmorphism Card Base */
+  --card: rgba(255, 255, 255, 0.03);
+  --card-foreground: rgb(255, 255, 255);
+  
+  /* Neon Accents */
+  --primary: rgb(192, 38, 211); /* Neon Purple/Fuchsia */
+  --primary-foreground: rgb(255, 255, 255);
+  
+  --secondary: rgb(0, 255, 255); /* Cyan */
+  --secondary-foreground: rgb(5, 5, 16);
+  
+  --accent: rgb(236, 72, 153); /* Neon Pink */
+  --accent-foreground: rgb(255, 255, 255);
+  
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: rgba(160, 160, 180, 1);
+  
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  
+  --shadow-color: rgba(192, 38, 211, 0.25); /* Purple Glow Shadow */
+  
+  --shadow-x: 0px;
+  --shadow-y: 8px;
+  --shadow-blur: 32px;
+  --shadow-spread: 0px;
+}
+
+body {
+  background-color: rgb(20, 20, 20); /* Background for the desktop view surrounding the mobile frame */
+  color: var(--foreground);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(192, 38, 211, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(0, 255, 255, 0.5); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes waveform {
+  0% { height: 10%; }
+  50% { height: 100%; }
+  100% { height: 10%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.play-spin {
+    animation-play-state: running;
+}
+
+.pause-spin {
+    animation-play-state: paused;
+}
+
+/* Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(192, 38, 211, 0.7);
+}
+
+.neon-border {
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3), inset 0 0 5px rgba(0, 255, 255, 0.1);
+}
+
+/* Scrollbar hiding for clean UI */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

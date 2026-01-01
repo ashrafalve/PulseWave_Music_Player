@@ -1,0 +1,29 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "src": "src/pages/Splash.tsx"
+    },
+    {
+      "path": "/library",
+      "src": "src/pages/Library.tsx"
+    },
+    {
+      "path": "/player",
+      "src": "src/pages/Player.tsx"
+    },
+    {
+      "path": "/search",
+      "src": "src/pages/SearchPage.tsx"
+    },
+    {
+      "path": "/equalizer",
+      "src": "src/pages/EqualizerPage.tsx"
+    }
+  ],
+  "components": [
+    {"name": "MobileLayout", "src": "src/components/MobileLayout.tsx"},
+    {"name": "BottomNav", "src": "src/components/BottomNav.tsx"},
+    {"name": "GlassCard", "src": "src/components/GlassCard.tsx"}
+  ]
+}
